@@ -1,0 +1,1214 @@
+
+/* =================================
+   Global Styles
+   ================================= */
+
+
+:root {
+    --color-background: #EDF2E8;
+    --color-secondary: #DCE5D6;
+    --color-muted: #62735B;
+    --color-text: #253429;
+    --color-accent: #536A4F;
+
+    --font-heading: "Cormorant Garamond", Georgia, serif;
+    --font-body: "Inter", Arial, sans-serif;
+}
+
+
+/* Reset default browser styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--color-background);
+    color: var(--color-text);
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.8;
+}
+
+/* Typography */
+h1, h2, h3 {
+    font-family: var(--font-heading);
+    font-weight: 400;
+    line-height: 1.2;
+}
+
+h1 {
+    font-size: clamp(56px, 9vw, 120px);
+}
+
+h2 {
+    font-size: clamp(36px, 5vw, 64px);
+    margin-bottom: 20px;
+}
+
+h3 {
+    font-size: 28px;
+    margin-bottom: 12px;
+}
+
+p {
+    margin-bottom: 16px;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* Media */
+img, video {
+    max-width: 100%;
+    display: block;
+}
+
+/* Section Layout */
+section {
+    padding: 100px 24px;
+    text-align: center;
+}
+
+.section-label {
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--color-muted);
+    margin-bottom: 18px;
+}
+
+
+/* Buttons */
+.button {
+    display: inline-block;
+    padding: 14px 36px;
+    background-color: var(--color-accent);
+    color: #ffffff;
+    border: 1px solid var(--color-accent);
+    font-family: var(--font-body);
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background-color 0.3s ease,
+                color 0.3s ease;
+}
+
+.button:hover {
+    background-color: transparent;
+    color: var(--color-accent);
+}
+
+
+/* Mobile Global Styles */
+@media (max-width: 768px) {
+    section {
+        padding: 64px 20px;
+    }
+}
+
+
+/* =================================
+   Navigation Bar
+   ================================= */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background-color: var(--color-background);
+    border-bottom: 1px solid var(--color-secondary);
+}
+
+nav {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Couple's initials */
+.logo {
+    font-family: var(--font-heading);
+    font-size: 32px;
+    font-weight: 500;
+    letter-spacing: 2px;
+}
+
+/* Navigation links */
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    list-style: none;
+}
+
+.nav-links a {
+    position: relative;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+/* Animated underline */
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 0;
+    height: 1px;
+    background-color: var(--color-accent);
+    transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+/* Prevent navigation from covering section titles */
+section {
+    scroll-margin-top: 100px;
+}
+
+/* Mobile navigation */
+@media (max-width: 768px) {
+    nav {
+        flex-direction: column;
+        padding: 12px 16px;
+        gap: 8px;
+    }
+
+    .nav-links {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .nav-links a {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+    .logo {
+        font-size: 28px;
+    }
+
+    section {
+        scroll-margin-top: 140px;
+    }
+}
+
+
+/* =================================
+   Hero Section
+   ================================= */
+
+.hero {
+    position: relative;
+    min-height: 90vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    background-color: var(--color-text);
+    color: #ffffff;
+}
+
+/* Full-screen background video */
+.hero-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+}
+
+/* Dark overlay for text readability */
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.30);
+    z-index: 1;
+}
+
+/* Hero text */
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 1000px;
+    padding: 40px 20px;
+    animation: heroFadeIn 1.8s ease-out;
+}
+
+.hero-content h1 {
+    font-size: clamp(60px, 11vw, 140px);
+    font-weight: 300;
+    margin: 20px 0;
+}
+
+.hero-content p {
+    font-size: 14px;
+    font-weight: 300;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.hero-content p:first-child {
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+
+/* Transparent RSVP button */
+.hero .button {
+    margin-top: 28px;
+    background-color: transparent;
+    border: 1px solid #ffffff;
+    color: #ffffff;
+}
+
+.hero .button:hover {
+    background-color: #ffffff;
+    color: var(--color-text);
+}
+
+/* Entrance animation */
+@keyframes heroFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Mobile hero */
+@media (max-width: 768px) {
+    .hero {
+        min-height: 80vh;
+    }
+
+    .hero-content h1 {
+        font-size: clamp(42px, 11vw, 70px);
+    }
+
+    .hero-content p {
+        font-size: 12px;
+        letter-spacing: 1px;
+    }
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .hero-content {
+        animation: none;
+    }
+
+    .hero-video {
+        display: none;
+    }
+
+    .hero {
+        background-image: url("assets/images/hero-cover.jpg");
+        background-size: cover;
+        background-position: center;
+    }
+}
+
+
+/* =================================
+   Countdown Section
+   ================================= */
+
+.countdown {
+    background-color: var(--color-secondary);
+    padding: 80px 24px;
+}
+
+.countdown-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    max-width: 800px;
+    margin: 40px auto 0;
+}
+
+/* Individual countdown numbers */
+.countdown-item {
+    flex: 1;
+    padding: 10px 24px;
+    border-right: 1px solid #B5C4AD;
+}
+
+.countdown-item:last-child {
+    border-right: none;
+}
+
+.countdown-item span {
+    display: block;
+    font-family: var(--font-heading);
+    font-size: clamp(48px, 7vw, 88px);
+    font-weight: 300;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.2;
+    color: var(--color-text);
+}
+
+.countdown-item p {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--color-muted);
+    margin-top: 12px;
+    margin-bottom: 0;
+}
+
+/* Mobile countdown */
+@media (max-width: 768px) {
+    .countdown {
+        padding: 60px 12px;
+    }
+
+    .countdown-container {
+        margin-top: 30px;
+    }
+
+    .countdown-item {
+        padding: 8px 5px;
+    }
+
+    .countdown-item span {
+        font-size: clamp(30px, 8vw, 48px);
+    }
+
+    .countdown-item p {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+}
+
+
+/* =================================
+   Our Story Section
+   ================================= */
+
+.story {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 80px;
+    max-width: 1250px;
+    margin: 0 auto;
+    padding: 120px 48px;
+    text-align: left;
+}
+
+/* Story photograph */
+.story-image {
+    aspect-ratio: 2 / 3;
+    overflow: hidden;
+    background-color: var(--color-secondary);
+}
+
+.story-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Story text */
+.story-content {
+    max-width: 520px;
+}
+
+.story-content h2 {
+    margin-bottom: 30px;
+}
+
+.story-content p:not(.section-label):not(.story-quote) {
+    font-size: 15px;
+    line-height: 1.9;
+    margin-bottom: 22px;
+}
+
+/* Romantic closing quote */
+.story-content .story-quote {
+    font-family: var(--font-heading);
+    font-size: 30px;
+    font-style: italic;
+    line-height: 1.4;
+    color: var(--color-accent);
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 1px solid var(--color-muted);
+}
+
+/* Mobile layout */
+@media (max-width: 768px) {
+    .story {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        padding: 64px 24px;
+    }
+
+    .story-image {
+        aspect-ratio: 4 / 5;
+    }
+
+    .story-content {
+        max-width: 100%;
+        text-align: center;
+    }
+
+    .story-content .story-quote {
+        font-size: 26px;
+    }
+}
+
+
+/* =================================
+   Wedding Details Section
+   ================================= */
+
+.details {
+    background-color: var(--color-secondary);
+    padding: 100px 24px;
+}
+
+.details-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    max-width: 1100px;
+    margin: 50px auto 0;
+    padding: 40px 0;
+    border-top: 1px solid #B5C4AD;
+    border-bottom: 1px solid #B5C4AD;
+}
+
+/* Individual detail cards */
+.detail-card {
+    padding: 20px 30px;
+    border-right: 1px solid #B5C4AD;
+}
+
+.detail-card:last-child {
+    border-right: none;
+}
+
+.detail-card h3 {
+    font-size: 36px;
+    margin-bottom: 20px;
+}
+
+.detail-card p {
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 8px;
+}
+
+/* Reception note */
+.reception-note {
+    font-family: var(--font-heading);
+    font-size: 28px;
+    font-style: italic;
+    color: var(--color-accent);
+    margin-top: 36px;
+    margin-bottom: 0;
+}
+
+/* Mobile layout */
+@media (max-width: 768px) {
+    .details {
+        padding: 64px 24px;
+    }
+
+    .details-grid {
+        grid-template-columns: 1fr;
+        margin-top: 30px;
+        padding: 0;
+    }
+
+    .detail-card {
+        padding: 30px 16px;
+        border-right: none;
+        border-bottom: 1px solid #B5C4AD;
+    }
+
+    .detail-card:last-child {
+        border-bottom: none;
+    }
+
+    .detail-card h3 {
+        font-size: 30px;
+    }
+
+    .reception-note {
+        font-size: 24px;
+    }
+}
+
+
+/* =================================
+   Wedding Timeline Section
+   ================================= */
+
+.timeline {
+    background-color: var(--color-background);
+    padding: 100px 24px;
+}
+
+.timeline-container {
+    position: relative;
+    max-width: 850px;
+    margin: 60px auto 0;
+}
+
+/* Vertical center line */
+.timeline-container::before {
+    content: "";
+    position: absolute;
+    top: 18px;
+    bottom: 72px;
+    left: 50%;
+    width: 1px;
+    background-color: #A4B69C;
+}
+
+/* Individual timeline events */
+.timeline-item {
+    position: relative;
+    width: 50%;
+    padding: 8px 48px;
+    min-height: 90px;
+}
+
+/* Left-side events */
+.timeline-item:nth-child(odd) {
+    text-align: right;
+}
+
+/* Right-side events */
+.timeline-item:nth-child(even) {
+    margin-left: 50%;
+    text-align: left;
+}
+
+/* Timeline dots */
+.timeline-item::before {
+    content: "";
+    position: absolute;
+    top: 18px;
+    width: 12px;
+    height: 12px;
+    border: 1px solid var(--color-accent);
+    border-radius: 50%;
+    background-color: var(--color-background);
+    transform: translateY(-50%);
+    z-index: 1;
+}
+
+.timeline-item:nth-child(odd)::before {
+    right: -6.5px;
+}
+
+.timeline-item:nth-child(even)::before {
+    left: -5.5px;
+}
+
+/* Event time */
+.timeline-time {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    color: var(--color-muted);
+    margin-bottom: 10px;
+}
+
+/* Event title */
+.timeline-item h3 {
+    font-size: 34px;
+    margin-bottom: 8px;
+}
+
+/* Event description */
+.timeline-item p {
+    font-size: 14px;
+    color: var(--color-muted);
+    margin-bottom: 0;
+}
+
+/* Mobile timeline */
+@media (max-width: 768px) {
+    .timeline {
+        padding: 64px 24px;
+    }
+
+    .timeline-container {
+        margin-top: 40px;
+    }
+
+    .timeline-container::before {
+        left: 15px;
+    }
+
+    .timeline-item:nth-child(odd),
+    .timeline-item:nth-child(even) {
+        width: 100%;
+        margin-left: 0;
+        padding: 8px 0 8px 48px;
+        text-align: left;
+        min-height: 90px;
+    }
+
+    .timeline-item:nth-child(odd)::before,
+    .timeline-item:nth-child(even)::before {
+        left: 9.5px;
+        right: auto;
+    }
+
+    .timeline-item h3 {
+        font-size: 30px;
+    }
+}
+
+.detail-card .venue-name {
+    font-family: var(--font-heading);
+    font-size: 25px;
+    font-weight: 500;
+    color: var(--color-accent);
+}
+
+
+/* =================================
+   Photo Gallery Section
+   ================================= */
+
+.gallery {
+    background-color: var(--color-background);
+    padding: 80px 24px;
+}
+
+/* Captured in Love */
+.featured-photo {
+    max-width: 1000px;
+    margin: 32px auto 0;
+}
+
+/* Our Love in Motion */
+.wedding-film {
+    max-width: 1000px;
+    margin: 50px auto 0;
+}
+
+.wedding-film h3 {
+    font-size: 42px;
+    font-style: italic;
+    margin-bottom: 12px;
+}
+
+.wedding-film p {
+    color: var(--color-muted);
+    margin-bottom: 28px;
+}
+
+/* Landscape photographs */
+.featured-photo img,
+.motion-photo img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    background-color: var(--color-secondary);
+    transition: transform 0.4s ease,
+                filter 0.4s ease;
+}
+
+/* Photo hover effect */
+.featured-photo img:hover,
+.motion-photo img:hover {
+    transform: scale(1.01);
+    filter: brightness(1.03);
+}
+
+/* Mobile layout */
+@media (max-width: 768px) {
+    .gallery {
+        padding: 60px 20px;
+    }
+
+    .featured-photo {
+        margin-top: 24px;
+    }
+
+    .wedding-film {
+        margin-top: 36px;
+    }
+
+    .wedding-film h3 {
+        font-size: 32px;
+    }
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .featured-photo img,
+    .motion-photo img {
+        transition: none;
+    }
+
+    .featured-photo img:hover,
+    .motion-photo img:hover {
+        transform: none;
+        filter: none;
+    }
+}
+
+
+/* =================================
+   FAQ Section
+   ================================= */
+
+.faq {
+    background-color: var(--color-secondary);
+    padding: 80px 24px;
+}
+
+.faq-container {
+    max-width: 800px;
+    margin: 36px auto 0;
+    text-align: left;
+    border-top: 1px solid #B5C4AD;
+}
+
+/* Individual FAQ items */
+.faq-item {
+    border-bottom: 1px solid #B5C4AD;
+}
+
+/* Question */
+.faq-item summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 20px 0;
+    font-family: var(--font-heading);
+    font-size: 26px;
+    font-weight: 500;
+    list-style: none;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+/* Remove default browser arrow */
+.faq-item summary::-webkit-details-marker {
+    display: none;
+}
+
+/* Custom plus icon */
+.faq-item summary::after {
+    content: "+";
+    font-family: var(--font-body);
+    font-size: 22px;
+    font-weight: 300;
+    color: var(--color-accent);
+}
+
+/* Change plus to minus when expanded */
+.faq-item[open] summary::after {
+    content: "−";
+}
+
+.faq-item summary:hover {
+    color: var(--color-accent);
+}
+
+/* Answer */
+.faq-item p {
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--color-muted);
+    margin: 0;
+    padding: 0 32px 20px 0;
+}
+
+/* Mobile FAQ */
+@media (max-width: 768px) {
+    .faq {
+        padding: 60px 24px;
+    }
+
+    .faq-container {
+        margin-top: 28px;
+    }
+
+    .faq-item summary {
+        font-size: 22px;
+        padding: 16px 0;
+    }
+
+    .faq-item p {
+        font-size: 13px;
+    }
+}
+
+
+/* =================================
+   RSVP Section
+   ================================= */
+
+.rsvp {
+    background-color: var(--color-background);
+    padding: 80px 24px;
+    text-align: center;
+}
+
+.rsvp > p:not(.section-label) {
+    color: var(--color-muted);
+    margin-bottom: 8px;
+}
+
+/* Centered RSVP form container */
+.rsvp-form {
+    display: block;
+    width: 100%;
+    max-width: 500px;
+    margin: 32px auto 0;
+    padding-top: 24px;
+    border-top: 1px solid #B5C4AD;
+    text-align: left;
+}
+
+/* Form groups */
+.form-group {
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+/* Form labels */
+.form-group label,
+.form-group legend {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--color-text);
+    margin-bottom: 8px;
+}
+
+/* Input fields */
+.rsvp-form input[type="text"],
+.rsvp-form input[type="email"],
+.rsvp-form select,
+.rsvp-form textarea {
+    display: block;
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid #B5C4AD;
+    border-radius: 0;
+    background-color: transparent;
+    color: var(--color-text);
+    font-family: var(--font-body);
+    font-size: 14px;
+    transition: border-color 0.3s ease,
+                background-color 0.3s ease;
+}
+
+/* Placeholder text */
+.rsvp-form input::placeholder,
+.rsvp-form textarea::placeholder {
+    color: var(--color-muted);
+    opacity: 0.8;
+}
+
+/* Focus effect */
+.rsvp-form input:focus,
+.rsvp-form select:focus,
+.rsvp-form textarea:focus {
+    outline: 1px solid var(--color-accent);
+    border-color: var(--color-accent);
+    background-color: #F7F9F5;
+}
+
+/* Attendance options */
+.rsvp-form fieldset {
+    border: none;
+    padding: 0;
+}
+
+.rsvp-form input[type="radio"] {
+    accent-color: var(--color-accent);
+    margin-right: 8px;
+    cursor: pointer;
+}
+
+.rsvp-form fieldset label {
+    font-weight: 400;
+    margin-bottom: 8px;
+}
+
+/* Message field */
+.rsvp-form textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+/* Submit button */
+.rsvp-form .button {
+    display: block;
+    width: 100%;
+    padding: 16px;
+    margin: 8px auto 0;
+    text-align: center;
+}
+
+/* Submission message */
+#rsvp-message {
+    text-align: center;
+    color: var(--color-accent);
+    font-family: var(--font-heading);
+    font-size: 24px;
+    font-style: italic;
+    margin-top: 24px;
+    margin-bottom: 0;
+}
+
+/* Mobile RSVP */
+@media (max-width: 768px) {
+    .rsvp {
+        padding: 60px 24px;
+    }
+
+    .rsvp-form {
+        margin-top: 24px;
+    }
+
+    .form-group {
+        margin-bottom: 16px;
+    }
+
+    .rsvp-form input[type="text"],
+    .rsvp-form input[type="email"],
+    .rsvp-form select,
+    .rsvp-form textarea {
+        font-size: 16px;
+    }
+}
+
+
+/* =================================
+   Footer Section
+   ================================= */
+
+.footer {
+    background-color: var(--color-text);
+    color: var(--color-background);
+    padding: 36px 24px 20px;
+    text-align: center;
+}
+
+/* Couple's initials */
+.footer-monogram {
+    font-family: var(--font-heading);
+    font-size: 48px;
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.2;
+    margin-bottom: 10px;
+}
+
+/* Wedding date */
+.footer-date {
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    line-height: 1.5;
+    margin-bottom: 4px;
+}
+
+/* Wedding location */
+.footer-location {
+    font-size: 12px;
+    color: var(--color-secondary);
+    line-height: 1.5;
+    margin-bottom: 12px;
+}
+
+/* Closing message */
+.footer-message {
+    font-family: var(--font-heading);
+    font-size: 20px;
+    font-style: italic;
+    line-height: 1.4;
+    margin-bottom: 18px;
+}
+
+/* Decorative divider */
+.footer-divider {
+    width: 100%;
+    max-width: 600px;
+    height: 1px;
+    background-color: var(--color-muted);
+    margin: 0 auto 12px;
+}
+
+/* Back to top link */
+.back-to-top {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    transition: opacity 0.3s ease;
+}
+
+.back-to-top span {
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1;
+    transition: transform 0.3s ease;
+}
+
+.back-to-top:hover {
+    opacity: 0.7;
+}
+
+.back-to-top:hover span {
+    transform: translateY(-4px);
+}
+
+/* Copyright */
+.footer-copyright {
+    font-size: 10px;
+    color: #A4B69C;
+    margin-top: 16px;
+    margin-bottom: 0;
+}
+
+/* Mobile footer */
+@media (max-width: 768px) {
+    .footer {
+        padding: 30px 20px 16px;
+    }
+
+    .footer-monogram {
+        font-size: 40px;
+    }
+
+    .footer-date {
+        font-size: 10px;
+        letter-spacing: 1.5px;
+    }
+
+    .footer-message {
+        font-size: 18px;
+    }
+}
+
+
+/* =================================
+   Final Mobile Optimization
+   ================================= */
+
+@media (max-width: 768px) {
+
+    /* Compact Hero Section */
+    .hero {
+        min-height: 55vh;
+    }
+
+    .hero-content {
+        padding: 24px 16px;
+    }
+
+    .hero-content h1 {
+        margin: 12px 0;
+    }
+
+    .hero .button {
+        margin-top: 20px;
+    }
+
+    /* Smaller Our Story Quote */
+    .story-content .story-quote {
+        font-size: 21px;
+        line-height: 1.4;
+        margin-top: 24px;
+        padding-top: 18px;
+    }
+
+    /* Compact Wedding Details */
+    .details {
+        padding: 40px 24px;
+    }
+
+    .details h2 {
+        margin-bottom: 12px;
+    }
+
+    .details-grid {
+        margin-top: 16px;
+    }
+
+    .detail-card {
+        padding: 16px 12px;
+    }
+
+    .detail-card h3 {
+        font-size: 28px;
+        margin-bottom: 8px;
+    }
+
+    .detail-card p {
+        font-size: 14px;
+        line-height: 1.5;
+        margin-bottom: 4px;
+    }
+
+    .detail-card .venue-name {
+        font-size: 22px;
+    }
+
+    .reception-note {
+        font-size: 21px;
+        margin-top: 20px;
+        margin-bottom: 0;
+    }
+}
+
+
+/* =================================
+   Active Navigation Highlight
+   ================================= */
+
+.nav-links a.active {
+    color: var(--color-accent);
+    font-weight: 600;
+}
+
+.nav-links a.active::after {
+    width: 100%;
+}

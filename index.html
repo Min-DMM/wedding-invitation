@@ -1,0 +1,423 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emma & James | Wedding Invitation</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header>
+        <nav>
+            <a href="#home" class="logo">E & J</a>
+
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#story">Our Story</a></li>
+                <li><a href="#details">Details</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#rsvp">RSVP</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+
+        <!-- Hero Background Video -->
+        <video class="hero-video"
+               autoplay
+               muted
+               loop
+               playsinline
+               poster="assets/images/hero-cover.jpg"
+               aria-hidden="true">
+            <source src="assets/videos/hero-video.mp4"
+                    type="video/mp4">
+        </video>
+
+        <!-- Dark Overlay -->
+        <div class="hero-overlay"></div>
+
+        <div class="hero-content">
+            <p>Together with their families</p>
+            <h1>Emma & James</h1>
+            <p>Invite you to celebrate their wedding</p>
+            <p>September 18, 2027</p>
+            <p>Napa Valley, California</p>
+            <a href="#rsvp" class="button">RSVP</a>
+        </div>
+    </section>
+
+
+    <!-- Countdown Section -->
+    <section id="countdown" class="countdown">
+        <p class="section-label">THE COUNTDOWN IS ON</p>
+        <h2>Until We Say "I Do"</h2>
+
+        <div class="countdown-container">
+
+            <div class="countdown-item">
+                <span id="days">00</span>
+                <p>Days</p>
+            </div>
+
+            <div class="countdown-item">
+                <span id="hours">00</span>
+                <p>Hours</p>
+            </div>
+
+            <div class="countdown-item">
+                <span id="minutes">00</span>
+                <p>Minutes</p>
+            </div>
+
+            <div class="countdown-item">
+                <span id="seconds">00</span>
+                <p>Seconds</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Our Story Section -->
+    <section id="story" class="story">
+
+        <div class="story-image">
+            <img src="assets/images/our-story.jpg"
+                alt="Emma and James together"
+                loading="lazy">
+        </div>
+
+        <div class="story-content">
+            <p class="section-label">OUR JOURNEY</p>
+            <h2>Our Story</h2>
+
+            <p>
+                We met at a friend's wedding — two strangers drawn 
+                into an effortless conversation that felt, from the 
+                very first moment, like catching up with an old friend. 
+                Somewhere between the laughter, the music, and the 
+                celebration, something beautiful began.
+            </p>
+
+            <p>
+                One conversation turned into countless others. Coffee 
+                dates became weekend adventures, and ordinary moments 
+                became our favorite memories. Somewhere along the way, 
+                we found not only love but also a best friend in each other.
+            </p>
+
+            <p>
+                We never imagined that our love story would begin at 
+                someone else's wedding. Yet here we are, ready to begin 
+                our next chapter surrounded by the people we love most. 
+            </p>
+
+            <p class="story-quote">
+                Our story began at someone else's wedding,
+                and our forever begins at ours.
+            </p>
+        </div>
+    </section>
+
+    
+    <!-- Wedding Details Section -->
+    <section id="details" class="details">
+        <p class="section-label">SAVE THE DATE</p>
+        <h2>The Big Day</h2>
+        <p>We can't wait to celebrate with you.</p>
+
+        <div class="details-grid">
+
+            <!-- Date and Time -->
+            <div class="detail-card">
+                <h3>When</h3>
+                <p>Saturday, September 18, 2027</p>
+                <p>4:00 PM</p>
+            </div>
+
+            <!-- Wedding Venue -->
+            <div class="detail-card">
+                <h3>Where</h3>
+                <p class="venue-name">Brindare Napa Valley</p>
+                <p>Napa Valley, California</p>
+            </div>
+
+            <!-- Dress Code -->
+            <div class="detail-card">
+                <h3>Dress Code</h3>
+                <p>Formal Attire</p>
+                <p>Dress to celebrate!</p>
+            </div>
+
+        </div>
+
+        <p class="reception-note">
+            Dinner, drinks, and dancing to follow.
+        </p>
+    </section>
+
+
+    <!-- Wedding Timeline Section -->
+    <section id="timeline" class="timeline">
+        <p class="section-label">THE CELEBRATION</p>
+        <h2>Order of the Day</h2>
+        <p>A day to remember.</p>
+
+        <div class="timeline-container">
+
+            <div class="timeline-item">
+                <span class="timeline-time">3:30 PM</span>
+                <h3>Guest Arrival</h3>
+                <p>Welcome &amp; seating</p>
+            </div>
+
+            <div class="timeline-item">
+                <span class="timeline-time">4:00 PM</span>
+                <h3>Ceremony</h3>
+                <p>We say "I do"</p>
+            </div>
+
+            <div class="timeline-item">
+                <span class="timeline-time">4:30 PM</span>
+                <h3>Cocktail Hour</h3>
+                <p>Sip, mingle &amp; celebrate</p>
+            </div>
+
+            <div class="timeline-item">
+                <span class="timeline-time">5:30 PM</span>
+                <h3>Reception</h3>
+                <p>Dinner &amp; toasts</p>
+            </div>
+
+            <div class="timeline-item">
+                <span class="timeline-time">7:00 PM</span>
+                <h3>First Dance</h3>
+                <p>Let the party begin</p>
+            </div>
+
+            <div class="timeline-item">
+                <span class="timeline-time">10:00 PM</span>
+                <h3>Grand Send-off</h3>
+                <p>A beautiful farewell</p>
+            </div>
+
+        </div>
+    </section>
+
+
+    
+    <!-- Gallery Section -->
+    <section id="gallery" class="gallery">
+        <p class="section-label">MOMENTS TO REMEMBER</p>
+        <h2>Captured in Love</h2>
+        <p>A glimpse into our favorite moments.</p>
+
+        <div class="featured-photo">
+            <img src="assets/images/captured-in-love.jpg"
+                alt="A romantic wedding moment"
+                loading="lazy">
+        </div>
+
+        <div class="wedding-film">
+            <h3>Our Love in Motion</h3>
+            <p>Every little moment, a memory forever.</p>
+
+            <div class="motion-photo">
+                <img src="assets/images/love-in-motion.jpg"
+                    alt="A cinematic wedding moment"
+                    loading="lazy">
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- FAQ Section -->
+    <section id="faq" class="faq">
+        <p class="section-label">GOOD TO KNOW</p>
+        <h2>Frequently Asked Questions</h2>
+        <p>A few details before the big day.</p>
+
+        <div class="faq-container">
+
+            <details class="faq-item">
+                <summary>What is the dress code?</summary>
+                <p>
+                    Formal attire is requested. We encourage you
+                    to dress elegantly and comfortably for the celebration.
+                </p>
+            </details>
+
+            <details class="faq-item">
+                <summary>Can I bring a plus one?</summary>
+                <p>
+                    Please refer to your invitation for the number
+                    of guests reserved in your name.
+                </p>
+            </details>
+
+            <details class="faq-item">
+                <summary>Are children welcome?</summary>
+                <p>
+                    While we love your little ones, we have chosen
+                    to make our wedding an adults-only celebration.
+                </p>
+            </details>
+
+            <details class="faq-item">
+                <summary>Is parking available?</summary>
+                <p>
+                    Complimentary parking will be available at the venue.
+                </p>
+            </details>
+
+            <details class="faq-item">
+                <summary>What time should I arrive?</summary>
+                <p>
+                    We kindly ask guests to arrive by 3:30 PM,
+                    thirty minutes before the ceremony.
+                </p>
+            </details>
+
+            <details class="faq-item">
+                <summary>When should I RSVP?</summary>
+                <p>Please RSVP by August 18, 2027.</p>
+            </details>
+
+        </div>
+    </section>
+
+
+    <!-- RSVP Section -->
+    <section id="rsvp" class="rsvp">
+        <p class="section-label">KINDLY RESPOND</p>
+        <h2>Will You Join Us?</h2>
+        <p>Please RSVP by August 18, 2027.</p>
+        <p>We would love to celebrate with you.</p>
+
+        <form id="rsvp-form" class="rsvp-form">
+
+            <!-- Guest Name -->
+            <div class="form-group">
+                <label for="guest-name">Full Name</label>
+                <input type="text" id="guest-name"
+                       name="guestName"
+                       placeholder="Your full name" required>
+            </div>
+
+            <!-- Email Address -->
+            <div class="form-group">
+                <label for="guest-email">Email Address</label>
+                <input type="email" id="guest-email"
+                       name="email"
+                       placeholder="Your email address" required>
+            </div>
+
+            <!-- Attendance -->
+            <fieldset class="form-group">
+                <legend>Will you be attending?</legend>
+
+                <label>
+                    <input type="radio" name="attendance"
+                           value="yes" required>
+                    Joyfully accepts
+                </label>
+
+                <label>
+                    <input type="radio" name="attendance"
+                           value="no">
+                    Regretfully declines
+                </label>
+            </fieldset>
+
+            <!-- Attendance Details -->
+            <div id="attendance-details" hidden>
+
+                <!-- Number of Guests -->
+                <div class="form-group">
+                    <label for="guest-count">Number of Guests</label>
+                    <select id="guest-count" name="guestCount">
+                        <option value="1">1 Guest</option>
+                        <option value="2">2 Guests</option>
+                        <option value="3">3 Guests</option>
+                    </select>
+                </div>
+
+                <!-- Meal Preference -->
+                <div class="form-group">
+                    <label for="meal">Meal Preference</label>
+                    <select id="meal" name="meal">
+                        <option value="">Select your meal</option>
+                        <option value="chicken">Chicken</option>
+                        <option value="beef">Beef</option>
+                        <option value="vegetarian">Vegetarian</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <!-- Optional Message -->
+            <div class="form-group">
+                <label for="message">
+                    A Note for the Couple (Optional)
+                </label>
+
+                <textarea id="message" name="message"
+                          rows="4"
+                          placeholder="Leave us a little note..."></textarea>
+            </div>
+
+            <button type="submit" class="button">
+                Submit RSVP
+            </button>
+
+            <p id="rsvp-message" role="status"></p>
+
+        </form>
+    </section>
+
+
+    
+    <!-- Footer -->
+    <footer class="footer">
+
+        <div class="footer-monogram">E &amp; J</div>
+
+        <p class="footer-date">September 18, 2027</p>
+
+        <p class="footer-location">
+        Brindare Napa Valley · California
+        </p>
+
+        <p class="footer-message">
+            We can't wait to celebrate with you.
+        </p>
+
+        <div class="footer-divider"></div>
+
+        <a href="#home" class="back-to-top">
+            <span>↑</span>
+            Back to Top
+        </a>
+
+        <p class="footer-copyright">
+            © 2027 Emma &amp; James · Made with love.
+        </p>
+
+    </footer>
+
+
+    <script src="script.js"></script>
+</body>
+</html>
