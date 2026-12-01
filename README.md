@@ -7,10 +7,14 @@ editorial photography.
 
 ## Project Overview
 
-This project combines my professional background in wedding
-photography and videography with my computer science studies.
-My goal was to create an elegant and interactive wedding
-website while strengthening my front-end development skills.
+I originally started this project to practice what I learned 
+in CS290 (Web Development) at Oregon State University and 
+build my personal portfolio.
+
+This project combines my professional background in wedding 
+photography and videography with my computer science studies. 
+My goal was to create an elegant and interactive wedding 
+website while improving my front-end development skills.
 
 ## Features
 
@@ -85,8 +89,8 @@ Computer Science Student at Oregon State University
 
 ## Acknowledgments
 
-ChatGPT was used as a learning and development assistant
-for coding guidance, debugging, and documentation.
+I built this website as a fun personal project to 
+combine my creative background with coding. 
 
-This project is intended for educational and portfolio
-purposes.
+ChatGPT helped me with debugging, and documentation.
+
