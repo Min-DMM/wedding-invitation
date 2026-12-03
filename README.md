@@ -5,7 +5,9 @@ A responsive wedding invitation website featuring a modern,
 minimalist design inspired by botanical elements and wedding
 editorial photography.
 
-https://min-dmm.github.io/wedding-invitation/?utm_source=chatgpt.com
+## Live Demo
+
+[View the Wedding Invitation Website](https://min-dmm.github.io/wedding-invitation/)
 
 ## Project Overview
 
